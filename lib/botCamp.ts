@@ -55,12 +55,14 @@ export type DayCount = {
 /**
  * Hobby Blob includes 2,000 advanced operations (put/list) per month.
  * Each increment is one put. These daily write caps keep a 31-day month
- * under that limit (35 visit + 15 pack + 10 sample writes × 31 = 1,860), leaving
- * a little room for retries and store setup.
+ * under that limit, leaving a little room for retries and store setup.
+ * The budget is shared with the homepage and lesson page-load counters in
+ * lib/pageViews.ts (PAGE_VIEW_WRITE_CAP): 25 visit + 8 pack + 5 sample + 22 page
+ * writes = 60 per day, 60 x 31 = 1,860 per month.
  */
-export const BLOB_VISIT_WRITE_CAP = 35;
-export const BLOB_PACK_WRITE_CAP = 15;
-export const BLOB_SAMPLE_WRITE_CAP = 10;
+export const BLOB_VISIT_WRITE_CAP = 25;
+export const BLOB_PACK_WRITE_CAP = 8;
+export const BLOB_SAMPLE_WRITE_CAP = 5;
 /** First this many writes of the day are exact (+1 each). */
 export const BLOB_EXACT_WRITES = 15;
 /** After the exact phase, a write adds this many and happens with probability 1/weight. */
